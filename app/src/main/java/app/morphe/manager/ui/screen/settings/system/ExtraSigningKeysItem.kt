@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.domain.manager.ExtraSigningKeys
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.ui.screen.shared.SettingsItem
+import app.morphe.manager.ui.screen.shared.ThemedIcon
+import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.rounded.Key
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,7 +59,12 @@ fun ExtraSigningKeysItem() {
         }
     }
 
-    SettingsItem(title = "Additional signing keys", subtitle = "Choose a key for each app", onClick = { showKeys = true })
+    SettingsItem(
+        title = "Additional signing keys",
+        subtitle = "Choose a key for each app",
+        leadingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Key) },
+        onClick = { showKeys = true }
+    )
 
     if (showKeys) AlertDialog(
         onDismissRequest = { showKeys = false },
