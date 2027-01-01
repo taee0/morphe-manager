@@ -28,6 +28,7 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.work.runtime.ktx)
     implementation(libs.preferences.datastore)
+    implementation("androidx.security:security-crypto:1.1.0")
 
     // Compose
     implementation(platform(libs.compose.bom))
@@ -108,6 +109,7 @@ dependencies {
     testImplementation(libs.koin.test)
     // Writes the manifests of APKs a test reads back
     testImplementation(libs.arsclib)
+    testImplementation("com.android.tools.build:apksig:9.1.1")
     debugImplementation(libs.compose.ui.test.manifest)
 }
 

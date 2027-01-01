@@ -9,4 +9,5 @@
 
     <!-- Nothing here tells a cloud backup from a device transfer, so the signing key stays out -->
     <exclude domain="root" path="app_signing" />
+    <exclude domain="sharedpref" path="extra_signing_secrets.xml" />
 </full-backup-content>

@@ -48,7 +48,7 @@ data class SigningKeyInfo(
     val createdAt: Long?
 )
 
-class KeystoreManager(fs: Filesystem, private val prefs: PreferencesManager) {
+class KeystoreManager(fs: Filesystem, private val prefs: PreferencesManager, private val extraKeys: ExtraSigningKeys) {
     companion object Constants {
         /** Default alias and password for the keystore. */
         const val DEFAULT = "Morphe"
@@ -79,7 +79,10 @@ class KeystoreManager(fs: Filesystem, private val prefs: PreferencesManager) {
      * Signs [apk] in place for this device, which never needs a v1 signature. Only ever handed
      * what the patcher just wrote, whose headers it already rewrites where the signer would reject them.
      */
-    suspend fun sign(apk: File) = withContext(Dispatchers.Default) {
+    fun selectedKey(packageName: String): String? = extraKeys.assigned(packageName)
+
+    suspend fun sign(apk: File, selectedKey: String?) = withContext(Dispatchers.Default) {
+        if (extraKeys.signWithKey(apk, selectedKey)) return@withContext
         signer()?.signApk(apk, apk, Build.VERSION.SDK_INT)
             // Creates the keystore on the first patch
             ?: ApkUtils.signApk(apk, apk, prefs.keystoreAlias.get(), signingDetails(), Build.VERSION.SDK_INT)

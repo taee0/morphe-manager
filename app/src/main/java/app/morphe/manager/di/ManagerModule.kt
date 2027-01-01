@@ -49,6 +49,7 @@ import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 val managerModule = module {
+    single { ExtraSigningKeys(androidContext()) }
     singleOf(::KeystoreManager)
     singleOf(::SettingsExporter)
     singleOf(::AutoBackup)

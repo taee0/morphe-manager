@@ -14,10 +14,13 @@
 
         <!-- The signing key answers for every app patched on this device, so it stays on it -->
         <exclude domain="root" path="app_signing" />
+        <exclude domain="sharedpref" path="extra_signing_secrets.xml" />
     </cloud-backup>
 
     <!-- The signing key does travel here: a phone being replaced keeps updating its patched apps -->
     <device-transfer>
+        <exclude domain="root" path="app_signing/extra" />
+        <exclude domain="sharedpref" path="extra_signing_secrets.xml" />
         <exclude domain="root" path="app_original-apks" />
         <exclude domain="root" path="app_patched-apps" />
         <exclude domain="root" path="app_patch_bundles" />

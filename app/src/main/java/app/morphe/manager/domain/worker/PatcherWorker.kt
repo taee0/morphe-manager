@@ -240,13 +240,14 @@ class PatcherWorker(
         return try {
             unmounted = unmountForInput(args)
             val inputFile = resolveInput(args)
+            val selectedKey = keystoreManager.selectedKey(args.packageName)
             keystoreManager.preloadSigner()
 
             val elapsed = patch(args, inputFile, patchedApk, reports)
 
             reports.onSigning()
             val signTime = measureTime {
-                keystoreManager.sign(patchedApk)
+                keystoreManager.sign(patchedApk, selectedKey)
                 withContext(Dispatchers.IO) {
                     Files.move(patchedApk.toPath(), output.toPath(), StandardCopyOption.REPLACE_EXISTING)
                 }
