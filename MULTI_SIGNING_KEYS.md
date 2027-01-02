@@ -2,7 +2,7 @@
 
 This is an unofficial modified source branch based on Morphe Manager v2.13.0. It is not a ForgePatches patch bundle or an official Morphe release. Do not distribute the unmodified upstream branding as a derivative app; see NOTICE and the upstream README.
 
-Under Settings > Files, Additional signing keys imports a keystore and assigns its key to selected source apps. Apps without an assignment keep using the existing default signer. A missing assigned key stops that app's signing rather than silently switching to another key. Changing an app's signing certificate can prevent updates to an existing installation.
+Under Settings > Files, Additional signing keys opens a settings page for importing keystores and assigning keys to selected source apps. Apps without an assignment keep using the existing default signer. A missing assigned key stops that app's signing rather than silently switching to another key. Changing an app's signing certificate can prevent updates to an existing installation.
 
 Keep independent backups of your signing keys and passwords. Additional key files and encrypted credentials stay on the device and are excluded from cloud backups and device transfers. Reimport the same key on a new device to restore an assignment. The original default key follows the upstream backup rules.
 

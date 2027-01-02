@@ -56,6 +56,12 @@ enum class SettingsSubpage(
         R.string.settings_system_storage_management_description,
         MaterialSymbols.Rounded.Storage
     ),
+    ADDITIONAL_SIGNING_KEYS(
+        R.string.settings_additional_signing_keys,
+        R.string.settings_additional_signing_keys_description,
+        MaterialSymbols.Rounded.Key,
+        searchable = false
+    ),
     SETTINGS_BACKUP(
         R.string.settings_system_morphe_settings,
         R.string.settings_system_import_manager_settings_description,

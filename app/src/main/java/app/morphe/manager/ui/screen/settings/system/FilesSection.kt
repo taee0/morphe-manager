@@ -103,7 +103,7 @@ fun FilesSection(
                 onImport = { importKeystoreLauncher() },
                 onExport = { exportKeystore("Morphe.p12") }
             )
-            ExtraSigningKeysItem()
+            SubpageItem(SettingsSubpage.ADDITIONAL_SIGNING_KEYS, onOpenSubpage)
             SubpageItem(
                 subpage = SettingsSubpage.SETTINGS_BACKUP,
                 onOpen = onOpenSubpage,

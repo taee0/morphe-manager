@@ -13,6 +13,7 @@ import app.morphe.manager.ui.screen.settings.advanced.PatchOptionsSection
 import app.morphe.manager.ui.screen.settings.advanced.PatcherSettings
 import app.morphe.manager.ui.screen.settings.system.AboutSettings
 import app.morphe.manager.ui.screen.settings.system.ApkDownloadHelpersSettings
+import app.morphe.manager.ui.screen.settings.system.ExtraSigningKeysPage
 import app.morphe.manager.ui.screen.settings.system.InstallerSettings
 import app.morphe.manager.ui.screen.settings.system.NotificationsSettings
 import app.morphe.manager.ui.screen.settings.system.SettingsBackupSettings
@@ -34,6 +35,10 @@ fun SettingsSubpageScreen(
     navigation: SettingsNavigation,
     onBack: () -> Unit
 ) {
+    if (subpage == SettingsSubpage.ADDITIONAL_SIGNING_KEYS) {
+        ExtraSigningKeysPage(onBack)
+        return
+    }
     SubpageScaffold(title = stringResource(subpage.titleRes), onBack = onBack) {
         SettingsSubpageContent(subpage, homeViewModel, navigation)
     }
@@ -53,6 +58,7 @@ internal fun SettingsSubpageContent(
         SettingsSubpage.INSTALLER -> InstallerSettings()
         SettingsSubpage.PATCHER -> PatcherSettings()
         SettingsSubpage.STORAGE -> StorageSettings()
+        SettingsSubpage.ADDITIONAL_SIGNING_KEYS -> Unit
         SettingsSubpage.SETTINGS_BACKUP -> SettingsBackupSettings()
         SettingsSubpage.APK_DOWNLOAD_HELPERS -> ApkDownloadHelpersSettings()
         SettingsSubpage.ABOUT -> AboutSettings(

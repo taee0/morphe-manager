@@ -1308,6 +1308,8 @@ Details: %2$s"</string>
     <string name="settings_system_notifications_ringtone_picker_title">Pick a tone</string>
 
     <!-- Settings - System Tab - Import and Export Section -->
+    <string name="settings_additional_signing_keys">Additional signing keys</string>
+    <string name="settings_additional_signing_keys_description">Choose a key for each app</string>
     <string name="settings_system_signing_key">Signing key</string>
     <string name="settings_system_signing_key_description">Backs up or restores the key that signs patched apps</string>
     <string name="settings_system_signing_key_dialog_description">Every app Morphe patches is signed with this key. Keep a copy: without it, patched apps can only be updated after uninstalling them</string>
